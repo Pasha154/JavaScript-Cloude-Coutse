@@ -149,9 +149,44 @@ do {
       break;
     }
 
-    case "4":
-      alert("Проверка простого числа");
-      break;
+    case "4": {
+      const inputNumber = prompt("Введите целое число!");
+      if (inputNumber === null) {
+        break;
+      }
+      if (inputNumber.trim() === "") {
+        alert("Нельзя оставлять поле пустым!");
+        break;
+      }
+      const number = Number(inputNumber);
+      if (Number.isNaN(number)) {
+        alert("Введите число!");
+        break;
+      }
+      if (number % 1 !== 0) {
+        alert("Введите целое число!");
+        break;
+      }
+      if (number < 2) {
+        alert(`Число ${number} не простое!`);
+        break;
+      }
+
+      let isPrime = true;
+      for (let i = 2; i < number; i++) {
+        if (number % i === 0) {
+          isPrime = false;
+          break;
+        }
+       
+      }
+       if (isPrime) {
+          alert(`Число ${number} простое!`);
+        } else {
+          alert(`Число ${number} не простое!`);
+        }
+        break;
+    }
 
     case "0": //выход, ничего не показываем
     case null:
