@@ -1,5 +1,7 @@
 const MIN_YEAR = 1900;
 const CURRENT_YEAR = 2026;
+const USD_TO_EURO = 1.1;
+const EURO_TO_USD = 0.91;
 const answer = prompt("Как вас зовут?");
 let userName =
   answer === null || answer.trim() === "" ? "Гость" : answer.trim();
@@ -15,48 +17,92 @@ do {
 0 — Выход`);
 
   switch (choice) {
-    case "1":{
+    case "1": {
       //13 ребёнок, 14 подросток, 17 подросток, 18 взрослый, 64 взрослый, 65 пенсионер
-      
-      const birthYear =(prompt("Год вашего рождения?"));
-      if(birthYear === null){
+
+      const birthYear = prompt("Год вашего рождения?");
+      if (birthYear === null) {
         break;
       }
-      if( birthYear.trim() === ""){
+      if (birthYear.trim() === "") {
         alert("Оставлять поле пустым нельзя!");
         break;
       }
 
       const year = Number(birthYear);
-      if(Number.isNaN(year)){
+      if (Number.isNaN(year)) {
         alert("Введите число!");
         break;
       }
-      if(year % 1 !== 0){
+      if (year % 1 !== 0) {
         alert("Введите целое число!");
         break;
       }
 
-      if(year < MIN_YEAR || year > CURRENT_YEAR){
+      if (year < MIN_YEAR || year > CURRENT_YEAR) {
         alert("Диапазон года должен быть от 1900 до 2026");
         break;
       }
-      const userAge = CURRENT_YEAR - year ;
-       if(userAge < 14){
+      const userAge = CURRENT_YEAR - year;
+      if (userAge < 14) {
         alert(`Возраст: ${userAge}, ребёнок`);
-      }else if(userAge <= 17){
+      } else if (userAge <= 17) {
         alert(`Возраст: ${userAge}, подросток`);
-      }else if(userAge <= 64){
+      } else if (userAge <= 64) {
         alert(`Возраст: ${userAge}, взрослый`);
-      }else{
+      } else {
         alert(`Возраст: ${userAge}, пенсионер`);
       }
       break;
     }
 
-    case "2":
-      alert("Конвертер валют");
+    case "2": {
+      const currencyChoice = prompt("Введите валюту USD or EUR!");
+      if (currencyChoice === null) {
+        break;
+      }
+      if (currencyChoice !== "USD" && currencyChoice !== "EUR") {
+        alert("Введите USD или EUR!");
+        break;
+      }
+      const numberInput = prompt("Введите сумму!");
+      if (numberInput === null) {
+        break;
+      }
+      if (numberInput.trim() === "") {
+        alert("Нельзя оставлять поле пустым!");
+        break;
+      }
+      const number = Number(numberInput);
+      if (Number.isNaN(number)) {
+        alert("Сумму нужно вводить цифрами!");
+        break;
+      }
+      if (number === 0) {
+        alert("Сумма не может быть равна нулю!");
+        break;
+      }
+      if (number < 0) {
+        alert("Сумма не может быть отрицательной!");
+        break;
+      }
+      switch (currencyChoice) {
+        case "USD": {
+          const result = number * USD_TO_EURO;
+          alert(`${number} USD = ${result.toFixed(2)} EUR`);
+          break;
+        }
+
+        case "EUR": {
+          const result = number * EURO_TO_USD;
+          alert(`${number} EUR = ${result.toFixed(2)} USD`);
+          break;
+        }
+
+        
+      }
       break;
+    }
 
     case "3":
       alert("Таблица умножения");
@@ -71,7 +117,7 @@ do {
       break;
 
     default:
-      alert("Выбран неверный пункт");
+      alert("Введите допустимую валюту!");
   }
 } while (choice !== "0" && choice !== null);
 alert(`Пока, ${userName}!`);
