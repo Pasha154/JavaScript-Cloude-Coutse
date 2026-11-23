@@ -2,6 +2,8 @@ const MIN_YEAR = 1900;
 const CURRENT_YEAR = 2026;
 const USD_TO_EURO = 1.1;
 const EURO_TO_USD = 0.91;
+const MIN_NUMBER = 1;
+const MAX_NUMBER = 20;
 const answer = prompt("Как вас зовут?");
 let userName =
   answer === null || answer.trim() === "" ? "Гость" : answer.trim();
@@ -98,15 +100,54 @@ do {
           alert(`${number} EUR = ${result.toFixed(2)} USD`);
           break;
         }
-
-        
       }
       break;
     }
 
-    case "3":
-      alert("Таблица умножения");
+    case "3": {
+      const numberChoice = prompt(
+        `Введите число от ${MIN_NUMBER} до ${MAX_NUMBER}`,
+      );
+
+      if (numberChoice === null) {
+        break;
+      }
+
+      if (numberChoice.trim() === "") {
+        alert("Нельзя оставлять поле пустым!");
+        break;
+      }
+
+      const number = Number(numberChoice);
+
+      if (Number.isNaN(number)) {
+        alert("Введите число!");
+        break;
+      }
+
+      if (number % 1 !== 0) {
+        alert("Введите целое число!");
+        break;
+      }
+
+      if (number < MIN_NUMBER || number > MAX_NUMBER) {
+        alert(`Число должно быть от ${MIN_NUMBER} до ${MAX_NUMBER}!`);
+        break;
+      }
+
+      let result = "";
+
+      for (let i = 1; i <= 10; i++) {
+        result += `${number} x ${i} = ${number * i}`;
+
+        if (i < 10) {
+          result += "\n";
+        }
+      }
+
+      alert(result);
       break;
+    }
 
     case "4":
       alert("Проверка простого числа");
