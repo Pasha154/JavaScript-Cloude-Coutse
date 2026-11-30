@@ -1,13 +1,17 @@
 const MIN_YEAR = 1900;
 const CURRENT_YEAR = 2026;
-const USD_TO_EURO = 1.1;
-const EURO_TO_USD = 0.91;
+const USD_TO_EURO = 0.91;
+const EURO_TO_USD = 1.1;
 const MIN_NUMBER = 1;
 const MAX_NUMBER = 20;
+const MIN_AGE = 14;
+const AVERAGE_AGE = 17;
+const OLD_AGE = 64;
+const MAX_MULTIPLIER = 10;
 const answer = prompt("Как вас зовут?");
-let userName =
+const userName =
   answer === null || answer.trim() === "" ? "Гость" : answer.trim();
-alert(`Привет, ${userName}!`);
+alert(`Привет, ${userName}!`); //Приветствие с пользователем, когда он заъодит на страницу.
 
 let choice;
 do {
@@ -16,10 +20,11 @@ do {
 2 — Конвертер валют
 3 — Таблица умножения
 4 — Проверка простого числа
-0 — Выход`);
+0 — Выход`); //Меню, пользователь может выбрать, какая именно программа ему сейчас нужна.
 
   switch (choice) {
     case "1": {
+      //Здесь мы узнаем возраст человека и определяем его.
       //13 ребёнок, 14 подросток, 17 подросток, 18 взрослый, 64 взрослый, 65 пенсионер
 
       const birthYear = prompt("Год вашего рождения?");
@@ -42,15 +47,15 @@ do {
       }
 
       if (year < MIN_YEAR || year > CURRENT_YEAR) {
-        alert("Диапазон года должен быть от 1900 до 2026");
+        alert(`Диапазон года должен быть от ${MIN_YEAR} до ${CURRENT_YEAR}`);
         break;
       }
       const userAge = CURRENT_YEAR - year;
-      if (userAge < 14) {
+      if (userAge < MIN_AGE) {
         alert(`Возраст: ${userAge}, ребёнок`);
-      } else if (userAge <= 17) {
+      } else if (userAge <= AVERAGE_AGE) {
         alert(`Возраст: ${userAge}, подросток`);
-      } else if (userAge <= 64) {
+      } else if (userAge <= OLD_AGE) {
         alert(`Возраст: ${userAge}, взрослый`);
       } else {
         alert(`Возраст: ${userAge}, пенсионер`);
@@ -59,6 +64,7 @@ do {
     }
 
     case "2": {
+      //Здесь мы вычисляем курс валют по веддёной сумме, USD in EUR И EUR in USD.
       const currencyChoice = prompt("Введите валюту USD or EUR!");
       if (currencyChoice === null) {
         break;
@@ -105,6 +111,7 @@ do {
     }
 
     case "3": {
+      //Программа которая выдает таблицу умножения для того числа которое вводит пользователь.
       const numberChoice = prompt(
         `Введите число от ${MIN_NUMBER} до ${MAX_NUMBER}`,
       );
@@ -137,10 +144,10 @@ do {
 
       let result = "";
 
-      for (let i = 1; i <= 10; i++) {
+      for (let i = 1; i <= MAX_MULTIPLIER; i++) {
         result += `${number} x ${i} = ${number * i}`;
 
-        if (i < 10) {
+        if (i < MAX_MULTIPLIER) {
           result += "\n";
         }
       }
@@ -150,6 +157,7 @@ do {
     }
 
     case "4": {
+      //Программа для проверки числа на простое и не простое.
       const inputNumber = prompt("Введите целое число!");
       if (inputNumber === null) {
         break;
@@ -178,14 +186,13 @@ do {
           isPrime = false;
           break;
         }
-       
       }
-       if (isPrime) {
-          alert(`Число ${number} простое!`);
-        } else {
-          alert(`Число ${number} не простое!`);
-        }
-        break;
+      if (isPrime) {
+        alert(`Число ${number} простое!`);
+      } else {
+        alert(`Число ${number} не простое!`);
+      }
+      break;
     }
 
     case "0": //выход, ничего не показываем
@@ -193,7 +200,7 @@ do {
       break;
 
     default:
-      alert("Введите допустимую валюту!");
+      alert("Выбран неверный пункт");
   }
 } while (choice !== "0" && choice !== null);
-alert(`Пока, ${userName}!`);
+alert(`Пока, ${userName}!`); //Прощание с пользователем.
